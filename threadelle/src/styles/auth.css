@@ -1,0 +1,676 @@
+@import url('https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap');
+
+/* General */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Figtree', sans-serif;
+}
+
+body {
+    font-family: 'Figtree', sans-serif;
+    font-size: 15px;
+    background: #fbf6f3;
+    color: #493b3b;
+}
+
+:focus-visible {
+    outline: 3px solid #8b5361;
+    outline-offset: 2px;
+}
+
+/* Buttons */
+.btn {
+    background: #8b5361;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 15px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background 0.2s ease;
+}
+
+.btn:hover {
+    background: #754552;
+}
+
+.btn.block {
+    width: 100%;
+    margin-top: 10px;
+}
+
+.btn.ghost {
+    background: #f3e5e5;
+    color: #493b3b;
+}
+
+.btn.danger {
+    background: #f5dada;
+    color: #7a2525;
+}
+
+.btn.sm {
+    padding: 5px 10px;
+    font-size: 12px;
+}
+
+
+/* Text */
+.mute {
+    color: #6e5a5b;
+}
+
+.hint {
+    font-size: 13px;
+    margin-top: 15px;
+}
+
+/* Cards */
+.card {
+    background: white;
+    border-radius: 8px;
+    padding: 20px;
+    border: 2px solid #9b6872;
+}
+
+/* Forms */
+.form {
+    padding: 25px;
+}
+
+.form h2 {
+    margin-bottom: 5px;
+}
+
+label {
+    display: block;
+    margin-top: 15px;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+input, select {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    border: 1px solid #9b6872;
+    border-radius: 5px;
+    font-size: 14px;
+}
+
+input:focus, select:focus {
+    border-color: #9b6872;
+}
+
+.err {
+    display: none;
+    color: red;
+    font-size: 12px;
+}
+
+.invalid {
+    border-color: red;
+}
+
+.invalid + .err {
+    display: block;
+}
+
+/* Password box with the show/hide eye button inside it */
+.pw-field {
+    position: relative;
+    display: block;
+    font-weight: normal;
+}
+
+.pw-field input {
+    padding-right: 44px;            /* room for the eye */
+}
+
+.pw-toggle {
+    position: absolute;
+    right: 4px;
+    top: calc(50% + 2.5px);         /* the input has a 5px top margin */
+    transform: translateY(-50%);
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: none;
+    border-radius: 5px;
+    background: transparent;
+    color: #9b6872;
+    cursor: pointer;
+}
+
+.pw-toggle:hover {
+    background: #f3e5e5;
+    color: #8b5361;
+}
+
+.pw-toggle:focus-visible {
+    outline: 2px solid #8b5361;
+    outline-offset: 1px;
+}
+
+/* Error Message */
+.banner {
+    background: #f8dddd;
+    color: #7a2525;
+    padding: 10px;
+    border-radius: 5px;
+    margin-top: 15px;
+}
+
+
+/* Login and Registration Pages */
+.login {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    align-items: center;
+    min-height: 100vh;
+    background: #fbf6f3;
+    padding: 0;
+}
+
+/* One row of stitches along the edge of the picture. Always keep it: it is the brand. */
+.login::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    pointer-events: none;
+    inset: 32px;
+    border-radius: 24px;
+    border: 4px dashed #8b5361;
+    opacity: 0.85;
+}
+
+/* The picture behind everything: plain pink, with the shop's tools doodled all over it */
+.scene {
+    position: absolute;
+    z-index: -1;
+    inset: 20px;
+    border-radius: 34px;
+    overflow: hidden;
+    background: #ffc0cb;
+}
+
+/* Left side: the name, the tagline and the print methods */
+.hero {
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 40px 20px 40px clamp(60px, 6vw, 110px);
+    color: #493b3b;
+}
+
+h1 {
+    font-family: 'Figtree', sans-serif;
+    font-size: clamp(48px, 7vw, 120px);
+    line-height: 1;
+    letter-spacing: -0.03em;
+    font-weight: 700;
+}
+
+/* a cream patch behind the name, stitched on like a label */
+.hero h1 {
+    padding: 0.18em 0.4em 0.24em;
+    border-radius: 0.3em;
+    background: #fffdfb;
+    outline: 3px dashed #8b5361;
+    outline-offset: -0.14em;
+}
+
+.hero p {
+    margin-top: 18px;
+    padding: 4px 12px;
+    border-radius: 8px;
+    background: rgba(255, 253, 251, 0.7);
+    font-size: 20px;
+    line-height: 1.5;
+}
+
+.hero-methods {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 14px;
+    padding: 0;
+    list-style: none;
+}
+
+.hero-methods li {
+    padding: 5px 14px;
+    border-radius: 99px;
+    border: 1.5px dashed #8b5361;
+    background: #fffdfb;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.panel {
+    display: grid;
+    place-items: center;
+    padding: 30px 56px 30px 20px; /* keeps the card inside the stitches */
+}
+
+.panel .card {
+    width: 100%;
+    max-width: 400px;
+}
+
+.card {
+    background: #fffdfb;
+    border-radius: 14px;
+    padding: 25px;
+}
+
+/* Dashboard Layout */
+.app {
+    display: grid;
+    grid-template-columns: 230px 1fr;
+    min-height: 100vh;
+}
+
+aside {
+    background: #333;
+    color: white;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.brand {
+    font-size: 20px;
+    font-weight: bold;
+    margin-bottom: 30px;
+}
+
+.brand small {
+    display: block;
+    font-size: 12px;
+    font-weight: normal;
+}
+
+nav {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    flex: 1;
+}
+
+nav button {
+    background: none;
+    border: none;
+    color: white;
+    text-align: left;
+    padding: 12px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+nav button:hover,
+nav button.on {
+    background: #555;
+}
+
+.me {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 10px;
+}
+
+/* Main Content */
+main {
+    padding: 30px;
+}
+
+header h1 {
+    font-size: 25px;
+    margin-bottom: 20px;
+}
+
+.bar {
+    margin-bottom: 15px;
+}
+
+/* Dashboard Statistics */
+.stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 15px;
+}
+
+.stat {
+    padding: 20px;
+}
+
+.stat b {
+    display: block;
+    font-size: 28px;
+}
+
+/* Tables */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+}
+
+th, td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}
+
+th {
+    background: #eee;
+    font-size: 12px;
+}
+
+tr:hover {
+    background: #f5f5f5;
+}
+
+td:last-child {
+    white-space: nowrap;
+}
+
+.empty {
+    padding: 30px;
+    text-align: center;
+    color: #6e5a5b;
+}
+
+/* Status Badges */
+.badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 15px;
+    font-size: 12px;
+    background: #eee;
+}
+
+.placed, .pending, .queued {
+    background: #fff0cc;
+    color: #996600;
+}
+
+.approved, .completed, .shipped, .packed {
+    background: #d8f0df;
+    color: #26733c;
+}
+
+.rejected, .cancelled {
+    background: #f8dddd;
+    color: #7a2525;
+}
+
+.inproduction, .printing, .curing, .QC,
+.admin, .staff, .customer {
+    background: #e5e5e5;
+    color: #444;
+}
+
+/* Modal */
+.overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: grid;
+    place-items: center;
+    z-index: 10;
+}
+
+.modal {
+    background: white;
+    border-radius: 8px;
+    padding: 25px;
+    width: 90%;
+    max-width: 440px;
+}
+
+.modal h2 {
+    margin-bottom: 10px;
+}
+
+.actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+/* Notifications */
+#toasts {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.toast {
+    background: #333;
+    color: white;
+    padding: 12px 18px;
+    border-radius: 5px;
+    border-left: 5px solid green;
+}
+
+.toast.error {
+    border-color: #7a2525;
+}
+
+.toast.info {
+    border-color: gray;
+}
+
+
+/* Responsive Design */
+
+/* Tablets and smaller screens */
+@media (max-width: 800px) {
+
+    .login,
+    .app {
+        grid-template-columns: 1fr;
+    }
+
+    /* picture on top, form under it */
+    .login {
+        align-content: start;
+    }
+
+    .scene { inset: 10px; border-radius: 24px; }
+    .login::after { inset: 18px; border-radius: 17px; border-width: 3px; }
+
+    .hero {
+        padding: 70px 34px 10px;
+    }
+
+    .hero {
+        align-items: center;
+        text-align: center;
+    }
+
+    .hero p {
+        font-size: 16px;
+    }
+
+    .hero-methods {
+        justify-content: center;
+    }
+
+    .hero h1 {
+        font-size: 48px;
+    }
+
+    .panel {
+        padding: 25px 20px;
+    }
+
+    .panel .card {
+        max-width: 450px;
+    }
+
+    aside {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    main {
+        padding: 20px;
+    }
+
+    .login {
+        gap: 0;
+    }
+
+    .login > .panel {
+        min-height: auto;
+    }
+}
+
+/* Mobile phones */
+@media (max-width: 480px) {
+
+    body {
+        font-size: 14px;
+    }
+
+    .panel {
+        padding: 20px 30px 36px;
+    }
+
+    .panel .card {
+        padding: 20px;
+    }
+
+    .form {
+        padding: 20px;
+    }
+
+    .form h2 {
+        font-size: 21px;
+    }
+
+    input,
+    select {
+        padding: 12px;
+        font-size: 16px;
+    }
+
+    .btn {
+        padding: 13px;
+    }
+
+    .hint {
+        font-size: 12px;
+        text-align: center;
+    }
+}
+
+/* Login and Registration Links */
+.hint a {
+    color: #754552;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.hint a:hover {
+    text-decoration: underline;
+}
+
+/* Button Disabled State */
+.btn:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+
+/* Registration notification */
+.banner {
+    padding: 12px 16px;
+    margin-bottom: 18px;
+    border-radius: 8px;
+    font-size: 14px;
+    text-align: center;
+}
+
+.banner.success {
+    background-color: #e5f5e9;
+    color: #276738;
+    border: 1px solid #b8dfc2;
+}
+
+.banner.error {
+    background-color: #fdeaea;
+    color: #7a2525;
+    border: 1px solid #efc0c0;
+}
+
+
+/* Create account: first and last name side by side */
+.name-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.name-row label {
+    min-width: 0;
+}
+
+/* very narrow phones: one under the other */
+@media (max-width: 380px) {
+    .name-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+}
+
+/* Create account on desktop: a wider card with the fields in pairs,
+   so the whole form fits the screen. The Sign in card keeps its size. */
+@media (min-width: 1000px) {
+    .panel .card.wide {
+        max-width: 540px;
+    }
+
+    .pair-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+    }
+
+    .pair-row label {
+        min-width: 0;
+    }
+
+    /* Account type alone (no name needed): use the full width */
+    .pair-row label:only-child {
+        grid-column: 1 / -1;
+    }
+}
+
+/* The shop's name as a logo (the top bar, the Sign in and Create account pages): Fredoka, all lowercase */
+.logo {
+  font-family: 'Fredoka', 'Figtree', sans-serif;
+  font-weight: 600;
+  text-transform: lowercase;
+  letter-spacing: 0;
+}

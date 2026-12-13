@@ -1,0 +1,20 @@
+# Frontend build and packages (the frontend's own rules are in threadelle/.gitignore)
+node_modules/
+dist/
+
+# Customers' uploaded design files: only the empty folder is kept
+backend/uploads/**
+!backend/uploads/designs/
+!backend/uploads/designs/.gitkeep
+
+# Database dumps and backup copies (they hold real users' data)
+backend/backups/
+*.bak
+*.beforefix
+
+# Secrets and editor files
+.env
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

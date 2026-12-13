@@ -1,0 +1,33 @@
+/* Popups: the dark background fades in, but the white card itself is never see-through.
+   (These rules are a little stronger than the ones in customer.css, so they win.) */
+@keyframes popup-dim {
+  from {
+    background-color: rgba(73, 59, 59, 0);
+  }
+}
+
+@keyframes popup-rise {
+  from {
+    transform: translateY(8px);
+  }
+}
+
+/* A light, warm dim (the brand brown) instead of a heavy grey, so the page
+   behind stays readable and the colours do not turn muddy */
+.ov.popup-backdrop {
+  background-color: rgba(73, 59, 59, 0.28);
+  animation: popup-dim 0.15s;
+}
+
+/* The border makes the card stand out from the page */
+.modal.popup-card {
+  border: 1.5px solid var(--border);
+  animation: popup-rise 0.15s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ov.popup-backdrop,
+  .modal.popup-card {
+    animation: none;
+  }
+}

@@ -1,0 +1,53 @@
+/* Job sheet: three parts side by side, with dashed lines between them.
+   The lines use the same colour as the card border. */
+.jobsheet {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr 1fr;
+}
+
+.jobsheet-col {
+  padding: 0 1.2rem;
+}
+
+.jobsheet-col:first-child {
+  padding-left: 0;
+}
+
+.jobsheet-col:last-child {
+  padding-right: 0;
+}
+
+/* the dashed line between two parts */
+.jobsheet-col + .jobsheet-col {
+  border-left: 2px dashed var(--border);
+}
+
+/* On a narrow screen the parts stack, and the lines go across instead */
+@media (max-width: 800px) {
+  .jobsheet {
+    grid-template-columns: 1fr;
+  }
+
+  .jobsheet-col {
+    padding: 1rem 0;
+  }
+
+  .jobsheet-col:first-child {
+    padding-top: 0;
+  }
+
+  .jobsheet-col:last-child {
+    padding-bottom: 0;
+  }
+
+  .jobsheet-col + .jobsheet-col {
+    border-left: 0;
+    border-top: 2px dashed var(--border);
+  }
+}
+
+/* The garment drawing with the customer's artwork (components/GarmentMockup.jsx) */
+.jobsheet-col svg.mockup {
+  display: block;
+  height: auto;
+}

@@ -1,0 +1,100 @@
+/* The shop's tools as little stickers (components/Doodles.jsx).
+   Used by the Sign in, Create account and landing pages. */
+.doodle {
+    flex: none;
+    overflow: visible;
+    fill: none;
+    stroke: #493b3b;
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* the white edge of the sticker: every line and shape, drawn thick and white */
+/* (g. in front so it wins over the line styles below, like .stitch and .ring) */
+.doodle g.sticker,
+.doodle g.sticker * {
+    fill: none;
+    stroke: #ffffff;
+    stroke-width: 16;
+    stroke-dasharray: none;
+}
+
+/* solid shapes are filled white too; open lines (thread) only get the white edge */
+.doodle g.sticker .f-pink,
+.doodle g.sticker .f-plum,
+.doodle g.sticker .f-cream,
+.doodle g.sticker .f-brown {
+    fill: #ffffff;
+}
+
+.doodle .f-pink { fill: #ffc0cb; }
+.doodle .f-plum { fill: #8b5361; }
+.doodle .f-cream { fill: #fffdfb; }
+.doodle .f-brown { fill: #493b3b; }
+.doodle .thin { stroke-width: 2; }
+.doodle .ring { stroke: #8b5361; stroke-width: 6; }
+.doodle .stitch { stroke: #8b5361; stroke-dasharray: 5 4; }
+.doodle .thread { stroke: #8b5361; stroke-width: 2.5; stroke-dasharray: 7 5; }
+.doodle .tape-edge { stroke-width: 12; }
+.doodle .tape { stroke: #fffdfb; stroke-width: 7; }
+.doodle .ticks { stroke-width: 3.5; stroke-linecap: butt; stroke-dasharray: 1.5 6; }
+.doodle .dots { stroke-width: 3.5; }
+
+
+/* scattered over a background (a .scene) */
+.doodle.on-scene {
+    position: absolute;
+    /* about 1.35 times the given size on a laptop, up to 1.75 times on large screens
+       (and a little smaller on phones, where there is less room) */
+    width: calc(var(--size) * clamp(0.85px, 0.1vw, 1.75px));
+    height: calc(var(--size) * clamp(0.85px, 0.1vw, 1.75px));
+}
+
+/* ---------- Motion (landing, Sign in and Create account) ---------- */
+/* (individual translate / rotate / scale add to each sticker's own turn) */
+/* stickers bob up and down, each at its own pace */
+.doodle.on-scene {
+  animation: bob 4.5s ease-in-out infinite;
+  transition: scale 0.2s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+.doodle.on-scene:nth-child(3n) { animation-duration: 5.5s; animation-delay: -1.5s; }
+.doodle.on-scene:nth-child(3n + 1) { animation-name: bob-wiggle; animation-duration: 6s; animation-delay: -3s; }
+.doodle.on-scene:nth-child(4n) { animation-delay: -2.2s; }
+
+/* sparkles twinkle */
+.doodle.on-scene.d-sparkle { animation: twinkle 2.4s ease-in-out infinite; }
+
+/* hearts beat */
+.doodle.on-scene.d-heart { animation: beat 1.8s ease-in-out infinite; }
+
+/* hover a sticker: it pops */
+.doodle.on-scene:hover { scale: 1.2; }
+
+@keyframes bob {
+  50% { translate: 0 -8px; }
+}
+
+@keyframes bob-wiggle {
+  25% { translate: 0 -5px; rotate: 6deg; }
+  75% { translate: 0 -2px; rotate: -6deg; }
+}
+
+@keyframes twinkle {
+  50% { scale: 0.6; rotate: 45deg; opacity: 0.6; }
+}
+
+@keyframes beat {
+  15%, 45% { scale: 1.15; }
+  30% { scale: 1; }
+}
+
+
+/* no movement for people who turned off animations on their device */
+@media (prefers-reduced-motion: reduce) {
+    .doodle.on-scene {
+        animation: none !important;
+        transition: none !important;
+    }
+}

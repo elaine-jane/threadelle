@@ -1,0 +1,32 @@
+.staff-page .topnav {
+  border-bottom: 3px solid #ffc0cb;
+}
+
+.staff-page .card table {
+  min-width: 640px;
+}
+
+@media (max-width: 820px) {
+  .staff-page table {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+}
+
+/* Printing the job sheet: hide the menu and buttons, keep the boxes together */
+@media print {
+  .staff-page .topnav,
+  .staff-page .no-print,
+  .staff-page #toasts {
+    display: none !important;
+  }
+
+  .staff-page main {
+    padding: 0;
+  }
+
+  .staff-page .card {
+    break-inside: avoid;
+  }
+}

@@ -1,0 +1,16 @@
+/* Printing an admin report: hide the menu and buttons, keep each box in one piece */
+@media print {
+  .admin-page .topnav,
+  .admin-page .no-print,
+  .admin-page #toasts {
+    display: none !important;
+  }
+
+  .admin-page main {
+    padding: 0;
+  }
+
+  .admin-page .card {
+    break-inside: avoid;
+  }
+}
