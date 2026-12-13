@@ -719,7 +719,45 @@ main {
   margin: 0;
 }
 
-.gprev-size input { flex: 1; accent-color: var(--primary); }
+/* The slider is drawn here, not by the browser, so it has no white box and does not turn white on hover.
+   --fill = how much of the bar is coloured (set in GarmentPreview.jsx) */
+.gprev-size input {
+  -webkit-appearance: none;
+  appearance: none;
+  flex: 1;
+  height: 8px;
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: 99px;
+  background: linear-gradient(to right, var(--primary) var(--fill, 100%), var(--tint) var(--fill, 100%));
+  cursor: pointer;
+}
+
+.gprev-size input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border: none;
+  border-radius: 50%;
+  background: var(--primary-dark);
+}
+
+.gprev-size input::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border: none;
+  border-radius: 50%;
+  background: var(--primary-dark);
+}
+
+.gprev-size input::-moz-range-track { background: transparent; }
+
+.gprev-size input:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 4px;
+}
 
 .gprev .btn[aria-pressed=true] {
   background: var(--primary);

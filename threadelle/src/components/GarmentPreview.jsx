@@ -51,6 +51,7 @@ export default function GarmentPreview({ item, large = false, onPlacementChange 
               max="100"
               step="5"
               value={Math.round(p.size * 100)}
+              style={{ '--fill': ((p.size - MIN_SIZE) / (1 - MIN_SIZE)) * 100 + '%' }}
               onChange={(e) => onPlacementChange(cleanPlacement({ ...p, size: Number(e.target.value) / 100 }))}
             />
             <span className="sm">{Math.round(p.size * 100)}%</span>

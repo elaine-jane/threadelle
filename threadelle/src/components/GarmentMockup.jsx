@@ -133,13 +133,9 @@ export default function GarmentMockup({ garmentId, color, location, methodId, im
         </g>
       )}
 
-      {/* folds and shadows go over the artwork too, so it looks printed on the fabric */}
+      {/* the soft shading goes over the artwork too, so it looks printed on the fabric */}
       <g clipPath={url('clip')} pointerEvents="none">
         <path d={shape.body} fill={url('shade')} />
-        <g fill="none" strokeWidth="6" strokeLinecap="round" filter={url('blur')}>
-          <path d="M66 102 Q84 130 74 176 M174 102 Q158 134 168 186 M92 226 Q112 206 108 180" stroke="#000" opacity=".16" />
-          <path d="M76 106 Q94 136 84 182 M164 110 Q148 140 157 190" stroke="#fff" opacity=".13" />
-        </g>
       </g>
 
       {(shape.parts || []).map((d) => (
